@@ -1,0 +1,196 @@
+Moving from a beginner to an advanced level in Bash scripting is one of the best investments you can make for Linux Administration, Cloud, and DevOps. Automation is the backbone of infrastructure management.
+
+Here is a structured, 8-level roadmap designed specifically around cloud, system administration, and DevOps workflows. The filenames use a structured format (001_, 002_, etc.) so you can save them directly into a git repository to track your progress.
+
+Level 1: Linux Admin Basics (Syntax & System Info)
+Get comfortable with basic syntax, variables, and interacting with the OS.
+
+001_hello_system.py / 001_hello_system.sh (Print system hostname and current user)
+
+002_variable_basics.sh (Declare and print environment vs local variables)
+
+003_user_input.sh (Prompt user for a filename and create it)
+
+004_system_uptime.sh (Check uptime and format the output cleanly)
+
+005_disk_usage_alert.sh (Check if root partition usage is above a hardcoded %)
+
+006_math_operations.sh (Perform basic arithmetic using expr and (( )))
+
+007_argument_passing.sh (Accept positional parameters $1, $2 and count them using $#)
+
+008_exit_codes.sh (Run a command, check if it succeeded or failed using $?)
+
+009_conditional_files.sh (Check if a specific configuration file exists before reading it)
+
+010_string_comparison.sh (Compare two string inputs, like validating an OS flavor)
+
+Level 2: Control Flow & Text Processing
+Master loops and basic text filtering, which you will use daily to parse logs.
+
+011_user_management.sh (Loop through a list of usernames and check if they exist on the system)
+
+012_backup_rotation.sh (Keep only the 5 most recent files in a directory and delete older ones)
+
+013_while_read_file.sh (Read a text file line-by-line, such as a list of IP addresses)
+
+014_case_service_manager.sh (A menu-driven script to start/stop/restart a dummy process using case)
+
+015_grep_error_finder.sh (Search /var/log/syslog or a custom log for "ERROR" or "CRITICAL")
+
+016_awk_column_parser.sh (Extract just the IP addresses from an access log file)
+
+017_sed_config_updater.sh (Find a specific variable in a .conf file and replace its value)
+
+018_log_compressor.sh (Find files ending in .log older than 7 days and gzip them)
+
+019_service_health_check.sh (Check if Nginx/Apache is running; if not, attempt to restart it)
+
+020_infinite_monitor.sh (A loop that outputs CPU and memory stats every 5 seconds until interrupted)
+
+Level 3: Functions, Arrays, and Robust Scripting
+Move away from linear scripts. Learn to modularize code and handle errors gracefully.
+
+021_logger_function.sh (Create a reusable log_info(), log_warn(), and log_error() function)
+
+022_array_server_list.sh (Store an array of server IPs and ping each one to check availability)
+
+023_associative_array_ports.sh (Map service names to their default ports using associative arrays)
+
+024_trap_cleanup.sh (Use trap to ensure temporary files are deleted even if the script crashes)
+
+025_strict_mode.sh (Implement set -euo pipefail and document how it catches hidden bugs)
+
+026_config_parser.sh (Source an external .env file to load database credentials securely)
+
+027_dynamic_help_menu.sh (Create a standard -h or --help flag system for your script)
+
+028_validate_ip.sh (Write a function using regex to validate if an input string is a valid IPv4 address)
+
+029_directory_sync.sh (Compare two directories and sync missing files from source to destination)
+
+030_password_generator.sh (Generate a secure, random 16-character alphanumeric password using /dev/urandom)
+
+Level 4: Linux Administration Automation
+Real-world tasks for managing local servers or virtual machines.
+
+031_cron_db_backup.sh (Dump a local MySQL/PostgreSQL database and timestamp the file)
+
+032_ssh_key_deployer.sh (Automate copying a public SSH key to a list of remote servers)
+
+033_user_provisioner.sh (Bulk-create users from a CSV file, assign them to groups, and set temporary passwords)
+
+034_system_hardening.sh (Disable root SSH login and change the default SSH port via script)
+
+035_package_installer.sh (Detect the package manager—apt, yum, or dnf—and install a list of core utilities)
+
+036_disk_partition_check.sh (Identify unformatted attached disks and list them)
+
+037_zombie_process_killer.sh (Find and safely terminate defunct/zombie processes)
+
+038_ssl_cert_expiry_checker.sh (Check local SSL certificate files and alert if they expire within 30 days)
+
+039_network_interface_stats.sh (Extract tx/rx bytes for active network interfaces)
+
+040_audit_log_reporter.sh (Generate a daily summary text file of failed SSH login attempts)
+
+Level 5: Cloud Infrastructure Operations (AWS / Azure / GCP)
+Integrating Bash with Cloud CLIs. (Examples assume AWS CLI, but apply universally).
+
+041_aws_instance_lister.sh (Query and list all running EC2 instances along with their public IPs)
+
+042_cloud_storage_sync.sh (Sync a local backup directory to an S3 bucket/Azure blob container)
+
+043_ec2_stop_schedule.sh (Find dev instances with a specific tag like Environment=Dev and stop them to save costs)
+
+044_unused_ebs_volumes.sh (Identify unattached cloud storage volumes and output a list for deletion)
+
+045_secret_manager_fetch.sh (Fetch a database password securely from Cloud Secret Manager and pass it to an app)
+
+046_cloudwatch_metric_pusher.sh (Collect custom memory usage stats and push them as a custom cloud metric)
+
+047_ami_cleanup.sh (Deregister machine images older than 60 days unless explicitly whitelisted)
+
+048_dynamic_ssh_config.sh (Fetch active cloud instance IPs and dynamically rewrite your local ~/.ssh/config file)
+
+049_cloud_dns_updater.sh (Detect the current public WAN IP of the host and update a Route53/Cloudflare DNS record)
+
+050_iam_inactive_users.sh (List cloud IAM users who haven’t accessed the account in 90 days)
+
+Level 6: DevOps, Containers & CI/CD Pipelines
+Using Bash inside Docker, GitHub Actions, GitLab CI, and Kubernetes workflows.
+
+051_docker_image_prune.sh (Check system disk space; if low, prune dangling Docker images and containers)
+
+052_container_health_check.sh (Query Docker inspect API to check if a critical container status is 'healthy')
+
+053_github_actions_artifact_downloader.sh (Use curl and GitHub API to download the latest build artifact)
+
+054_k8s_pod_restart_detector.sh (Use kubectl to find pods in a namespace with crash loops or high restart counts)
+
+055_env_subst_config.sh (Take a template configuration file and replace tokens like ${DB_HOST} with actual env vars)
+
+056_semver_incrementor.sh (Read the current Git tag version v1.2.3 and automatically increment the patch version)
+
+057_vault_token_renewer.sh (Interact with a HashiCorp Vault API endpoint to check and renew an auth token)
+
+058_k8s_secret_injector.sh (Take a local .env file, base64 encode the values, and generate a Kubernetes Secret YAML file)
+
+059_docker_build_tagger.sh (Build a Docker image and tag it automatically with the current Git commit short SHA)
+
+060_slack_webhook_notifier.sh (Send a JSON payload to a Slack/Teams webhook notifying the team of a deployment status)
+
+Level 7: Advanced API Integration & JSON Parsing
+Working with microservices, configuration APIs, and structured data handling via jq.
+
+061_json_parser_jq.sh (Extract nested fields from a complex JSON response file using jq)
+
+062_api_status_checker.sh (Hit an application's /health endpoint and verify it returns a HTTP 200 status code)
+
+063_github_issue_creator.sh (Use curl and a personal access token to automatically open a GitHub issue when a script fails)
+
+064_json_array_loop.sh (Parse a JSON array of server configurations and execute a command for each block)
+
+065_curl_retry_logic.sh (Implement an exponential backoff loop that retries a failed API request up to 5 times)
+
+066_datadog_event_sender.sh (Format system alert metrics into a JSON schema and POST it to a monitoring tool API)
+
+067_generate_json_report.sh (Collect various system metrics and output them as a structured .json payload)
+
+068_api_bearer_auth.sh (Handle OAuth2 token authentication flow: fetch token, save it, and use it in subsequent requests)
+
+069_xml_to_json_hint.sh (Process legacy enterprise logs or configs using simple text matching or external tools)
+
+070_argocd_sync_trigger.sh (Trigger an application sync via the ArgoCD REST API during a deployment script)
+
+Level 8: Advanced Enterprise Infrastructure Automation
+Production-grade engineering. High complexity, security auditing, and performance optimization.
+
+071_parallel_pinger.sh (Use xargs -P or background jobs & with wait to process 50 server checks in parallel)
+
+072_lockfile_concurrency.sh (Implement a robust lock mechanism using flock to prevent a script from running twice simultaneously)
+
+073_interactive_tui_whiptail.sh (Build a visual Terminal User Interface using whiptail or dialog for system configuration)
+
+074_log_anonymizer.sh (Parse a production access log and mask all sensitive client IP addresses or PII fields)
+
+076_self_healing_daemon.sh (A background worker script that continuously watches a system directory and runs specific fixes)
+
+076_security_baseline_audit.sh (Scan a newly provisioned Linux node for open ports, world-writable files, and weak permissions)
+
+077_terraform_wrapper.sh (Wrap a terraform apply workflow to capture output variables and feed them into configuration templates)
+
+078_performance_profiler.sh (Profile your own bash script execution speed line-by-line using built-in debugging features)
+
+079_ansible_inventory_generator.sh (Scan a network subnet or cloud provider environment and spit out a valid Ansible inventory YAML file)
+
+080_distro_agnostic_provisioner.sh (A single monolithic shell script that can configure a full web stack on Ubuntu, RHEL, or Alpine flawlessly)
+
+Next Steps for Practice
+Create a Git Repository: Initialize a repository called bash-mastery.
+
+Commit as You Go: Treat each script like a real project task. Write clean comments outlining what inputs it expects.
+
+Use ShellCheck: Always install and run shellcheck your_script.sh in your terminal. It acts as a linter that points out bad practices, unquoted variables, and potential security leaks before your code hits production.
+
+Which cloud environment or platform (AWS, Azure, or local VMs) do you plan on setting up first to test these out?
